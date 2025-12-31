@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POCK — Expansion Brief</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        section {
+            margin-bottom: 120px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+        section:nth-child(5) { animation-delay: 1s; }
+        section:nth-child(6) { animation-delay: 1.2s; }
+        section:nth-child(7) { animation-delay: 1.4s; }
+        section:nth-child(8) { animation-delay: 1.6s; }
+
+        /* PIXEL BORDERS */
+        .pixel-border {
+            border: 3px solid #fff;
+            padding: 30px;
+            position: relative;
+        }
+
+        .pixel-border::before,
+        .pixel-border::after {
+            content: '';
+            position: absolute;
+            background: #000;
+            width: 6px;
+            height: 6px;
+        }
+
+        .pixel-border::before {
+            top: -3px;
+            left: -3px;
+        }
+
+        .pixel-border::after {
+            bottom: -3px;
+            right: -3px;
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 72px;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        h2 {
+            font-size: 32px;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .supporting {
+            font-size: 14px;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* DATA COUNTERS */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .data-point {
+            border: 2px solid #fff;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .data-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .data-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BULLET LISTS */
+        ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        li {
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+
+        /* EMPHASIS BOXES */
+        .emphasis {
+            border: 3px solid #fff;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        /* CLOSING SECTION */
+        .closing {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .closing h1 {
+            font-size: 56px;
+            margin-bottom: 40px;
+        }
+
+        .closing p {
+            font-size: 18px;
+            margin: 0 auto 30px;
+            max-width: 700px;
+        }
+
+        .closing .final {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-top: 60px;
+        }
+
+        /* PIXEL FLICKER EFFECT */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        .flicker {
+            animation: flicker 3s ease-in-out infinite;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 48px;
+                letter-spacing: 4px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .data-number {
+                font-size: 36px;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- SECTION 1: TITLE -->
+        <section>
+            <div class="pixel-border flicker">
+                <h1>POCK</h1>
+                <p class="subtitle">An Artist-First Studio Built to Scale</p>
+                <p class="supporting">A profitable, community-driven tattoo and art studio expanding in Downtown Los Angeles.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WHAT POCK IS -->
+        <section>
+            <h2>What POCK Is</h2>
+            <p>POCK is a hybrid creative studio operating in Downtown Los Angeles.</p>
+            <p>It functions as a tattoo studio, art collective, and production space.</p>
+            <p>POCK prioritizes artists first: low rates, freedom to create, and a strong sense of community.</p>
+            <p>The studio operates with minimal overhead, high output, and organic growth.</p>
+            <p><strong>This is not a luxury studio.</strong></p>
+            <p><strong>This is a scalable, culture-driven platform built from the ground up.</strong></p>
+        </section>
+
+        <!-- SECTION 3: TRACTION -->
+        <section>
+            <h2>Traction & Growth</h2>
+            <div class="data-grid">
+                <div class="data-point">
+                    <span class="data-number">6,000,000+</span>
+                    <span class="data-label">Views in One Month</span>
+                </div>
+                <div class="data-point">
+                    <span class="data-number">300%</span>
+                    <span class="data-label">Follower Growth (2 Months)</span>
+                </div>
+                <div class="data-point">
+                    <span class="data-number">100%</span>
+                    <span class="data-label">Organic Discovery</span>
+                </div>
+            </div>
+            <p>People are hearing about POCK.</p>
+            <p>People are sharing POCK.</p>
+            <p>Stickers placed in the city — even without the word "POCK" — are being photographed and posted organically.</p>
+            <p><strong>The brand is spreading visually before people even know the name.</strong></p>
+        </section>
+
+        <!-- SECTION 4: WHY LOCATION WORKED -->
+        <section>
+            <h2>Why the Current Location Worked</h2>
+            <ul>
+                <li>Extremely low overhead</li>
+                <li>Utilities included</li>
+                <li>Freedom to operate without heavy restrictions</li>
+                <li>Raw, underground environment that attracted early artists</li>
+                <li>Allowed POCK to become profitable quickly</li>
+            </ul>
+            <p class="supporting">This location enabled POCK to exist and grow early.</p>
+        </section>
+
+        <!-- SECTION 5: WHY LOCATION LIMITS -->
+        <section>
+            <h2>Why the Current Location Holds Us Back</h2>
+            <ul>
+                <li>Immediate proximity to Skid Row</li>
+                <li>Safety concerns for clients and artists</li>
+                <li>No walk-in traffic</li>
+                <li>Limits higher-end clients, brands, and collaborators</li>
+                <li>Artists must explain or justify the location before appointments</li>
+            </ul>
+            <p class="supporting">The studio has outgrown the location — not the other way around.</p>
+        </section>
+
+        <!-- SECTION 6: WHY EXPAND NOW -->
+        <section>
+            <h2>Why Expand Now</h2>
+            <p>Raising rent by approximately $1,000/month allows POCK to secure a larger, safer, more visible space in Downtown Los Angeles.</p>
+            <p><strong>This unlocks:</strong></p>
+            <ul>
+                <li>More artists operating simultaneously</li>
+                <li>Higher-quality clients without changing rates</li>
+                <li>Increased daily output</li>
+                <li>Stronger brand legitimacy</li>
+                <li>Space for content, events, and production</li>
+            </ul>
+            <div class="emphasis">
+                <p>The culture stays the same.</p>
+                <p><strong>The ceiling is what changes.</strong></p>
+            </div>
+        </section>
+
+        <!-- SECTION 7: WHAT STAYS THE SAME -->
+        <section>
+            <h2>What Stays the Same</h2>
+            <ul>
+                <li>Artist-first model</li>
+                <li>Lowest rates in LA</li>
+                <li>Community over exclusivity</li>
+                <li>Accessibility over luxury</li>
+                <li>Organic growth over artificial hype</li>
+            </ul>
+            <p class="supporting">Expansion is not a pivot. It is a scale-up.</p>
+        </section>
+
+        <!-- SECTION 8: CLOSING -->
+        <section class="closing">
+            <h1>POCK is already working.</h1>
+            <p>This expansion is about removing limitations, not changing identity.</p>
+            <p>The additional rent is an investment in sustainability, safety, and long-term growth.</p>
+            <div class="emphasis">
+                <p><strong>Built by artists. Proven by numbers. Ready to scale.</strong></p>
+            </div>
+            <p class="final">POCK / Downtown Los Angeles / 2025</p>
+        </section>
+
+    </div>
+</body>
+</html>
